@@ -6,9 +6,10 @@
 --  - ci'  - [C]hange [I]nside [']quote
 require('mini.ai').setup {
   -- NOTE: Avoid conflicts with the built-in incremental selection mappings on Neovim>=0.12 (see `:help treesitter-incremental-selection`)
+  -- NOTE: `ii`/`ai` are left to mini.indentscope below (it is set up later and
+  -- would silently override them anyway), so only `aa` is remapped here.
   mappings = {
     around_next = 'aa',
-    inside_next = 'ii',
   },
   n_lines = 500,
 }
@@ -41,4 +42,3 @@ require('mini.pairs').setup()
 --  - [i  - jump to scope's top
 --  - ]i  - jump to scope's bottom
 require('mini.indentscope').setup()
-

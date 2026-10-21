@@ -51,9 +51,7 @@ end, { desc = '[B]uffer [D]elete all - delete all buffers' })
 vim.keymap.set('n', '<leader>bo', function()
   local current = vim.api.nvim_get_current_buf()
   for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-    if buf ~= current then
-      vim.api.nvim_buf_delete(buf, { force = false })
-    end
+    if buf ~= current then vim.api.nvim_buf_delete(buf, { force = false }) end
   end
 end, { desc = '[B]uffer [O]ther - delete all other buffers' })
 
@@ -108,4 +106,3 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
   callback = function() vim.hl.on_yank() end,
 })
-

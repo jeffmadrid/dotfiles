@@ -8,7 +8,7 @@ require('hlslens').setup {
   nearest_only = false,
 }
 
-local hlslens = require('hlslens')
+local hlslens = require 'hlslens'
 local function nkeymap(cmd)
   return function()
     local c = vim.v.count
@@ -17,5 +17,5 @@ local function nkeymap(cmd)
   end
 end
 
-vim.keymap.set('n', 'n', nkeymap('n'), { desc = 'Search forward with hlslens' })
-vim.keymap.set('n', 'N', nkeymap('N'), { desc = 'Search backward with hlslens' })
+vim.keymap.set('n', 'n', nkeymap 'n', { desc = 'Search forward with hlslens' })
+vim.keymap.set('n', 'N', nkeymap 'N', { desc = 'Search backward with hlslens' })

@@ -46,11 +46,6 @@ require('diffview').setup {
   },
 }
 
--- Filler lines: render as blank space instead of the default '-' dashes.
--- 'fold' is blanked too so folded regions show "+-- N lines: ..." without the
--- trailing run of dots used to pad the rest of the folded line.
-vim.opt.fillchars:append { diff = ' ', fold = ' ' }
-
 -- Open the diff for the current change (falls back to current buffer)
 vim.keymap.set('n', '<leader>gd', '<Cmd>DiffviewOpen<CR>', { desc = 'Diffview open' })
 

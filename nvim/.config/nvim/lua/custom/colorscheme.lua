@@ -2,10 +2,7 @@
 -- Gruvbox with hard contrast
 -- https://github.com/ellisonleao/gruvbox.nvim
 
--- Helper for GitHub URLs
-local function gh(repo)
-  return 'https://github.com/' .. repo
-end
+local gh = require('core.util').gh
 
 vim.pack.add { gh 'ellisonleao/gruvbox.nvim' }
 require('gruvbox').setup {

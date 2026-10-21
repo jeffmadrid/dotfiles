@@ -27,6 +27,9 @@ vim.o.mouse = 'a'
 -- Don't show the mode, since it's already in the status line
 vim.o.showmode = false
 
+-- Use a single full-width statusline spanning all windows
+vim.o.laststatus = 3
+
 -- Sync clipboard between OS and Neovim.
 --  Schedule the setting after `UiEnter` because it can increase startup-time.
 --  Remove this option if you want your OS clipboard to remain independent.
@@ -72,6 +75,11 @@ vim.o.swapfile = false
 vim.o.autowrite = true
 
 vim.o.wrap = false -- disable word wrap
+
+-- Blank filler and fold lines instead of the default dashes/dots
+-- (fold is blanked too so folded regions show "+-- N lines: ..." without the
+-- trailing run of dots used to pad the rest of the folded line).
+vim.opt.fillchars:append { diff = ' ', fold = ' ' }
 
 -- Preview substitutions live, as you type!
 vim.o.inccommand = 'split'
