@@ -30,6 +30,11 @@ vim.o.showmode = false
 -- Use a single full-width statusline spanning all windows
 vim.o.laststatus = 3
 
+-- Over SSH the local host terminal owns the clipboard. Force the built-in
+-- OSC 52 provider: Neovim will not auto-select it while 'clipboard' is set,
+-- and remote machines usually have no pbcopy/xclip/wl-copy.
+if vim.env.SSH_CONNECTION or vim.env.SSH_TTY then vim.g.clipboard = 'osc52' end
+
 -- Sync clipboard between OS and Neovim.
 --  Schedule the setting after `UiEnter` because it can increase startup-time.
 --  Remove this option if you want your OS clipboard to remain independent.

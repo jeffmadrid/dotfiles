@@ -7,6 +7,7 @@ PACKAGES=(
   alacritty
   herdr
   nvim
+  script
   sesh
   tmux
   wezterm
