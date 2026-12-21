@@ -18,7 +18,7 @@ lua/core/                 base config
   treesitter.lua          parser install/attach, folds, indentation
   util.lua                `gh()` helper for GitHub URLs
 lua/custom/               personal config
-  colorscheme.lua         gruvbox (hard contrast)
+  colorscheme.lua         kanagawa (wave)
   statusline.lua          keeps the global statusline on the main buffer
   plugins/*.lua           one file per plugin; all files are auto-loaded
   jdtls.lua               jdtls workspace paths + `:JdtCleanWorkspaces`
