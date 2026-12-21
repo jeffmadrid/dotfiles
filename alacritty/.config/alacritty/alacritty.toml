@@ -3,11 +3,18 @@ decorations = "Buttonless"
 option_as_alt = "Both"
 
 [font]
-normal = { family = "Iosevka Nerd Font", style = "Regular" }
-size = 15.0
+normal = { family = "JetBrainsMono Nerd Font", style = "Regular" }
+size = 14.0
 
 [[keyboard.bindings]]
 key = "Enter"
 mods = "Shift"
 chars = "\u001b[13;2u"
+
+# Ctrl-` has no legacy control code; send kitty CSI-u so tmux (`extended-keys
+# always`) and Neovim receive <C-`> instead of NUL/<C-Space>.
+[[keyboard.bindings]]
+key = "`"
+mods = "Control"
+chars = "\u001b[96;5u"
 
