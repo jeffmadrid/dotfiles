@@ -23,18 +23,6 @@ local function treesitter_try_attach(buf, language)
   -- Enable syntax highlighting and other treesitter features
   vim.treesitter.start(buf, language)
 
-  -- Enable treesitter based folds
-  -- For more info on folds see `:help folds`
-  -- NOTE: folds are window-local, so apply them to the window showing this buffer
-  -- (a FileType event can fire for a buffer that is not in the current window).
-  local win = vim.fn.bufwinid(buf)
-  if win ~= -1 then
-    vim.wo[win].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-    vim.wo[win].foldmethod = 'expr'
-    vim.wo[win].foldenable = true
-    vim.wo[win].foldlevel = 99
-  end
-
   -- Check if treesitter indentation is available for this language, and if so enable it
   -- in case there is no indent query, the indentexpr will fallback to the vim's built in one
   local has_indent_query = vim.treesitter.query.get(language, 'indents') ~= nil

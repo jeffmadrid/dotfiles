@@ -14,6 +14,10 @@
       "rev": "619363c30309d29ffa631e67c8183f2a72caa373",
       "src": "https://github.com/stevearc/conform.nvim"
     },
+    "crease.nvim": {
+      "rev": "3db5f66653c18d1c1d584093fa87ddeb952f3451",
+      "src": "https://github.com/MarcusSanchez/crease.nvim"
+    },
     "diffview-plus.nvim": {
       "rev": "875d16dd8c8aa86f1a5c3b5cef49e1133980ae94",
       "src": "https://github.com/dlyongemallo/diffview-plus.nvim"
